@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import 'tailwindcss';
+
+* {
+    font-family: 'Outfit', sans-serif;
+}
+
+@layer base {
+    body {
+        @apply text-white antialiased;
+        background-color: #08131a;
+        background-image:
+            radial-gradient(1000px 500px at 12% -10%, rgb(217 180 107 / 18%), transparent 65%),
+            radial-gradient(700px 360px at 90% 0%, rgb(15 118 110 / 18%), transparent 68%),
+            linear-gradient(180deg, #08131a 0%, #091824 52%, #0b1f2f 100%);
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-marquee {
+    display: inline-flex;
+    animation: marquee 16s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.animate-float {
+    animation: float 5s ease-in-out infinite;
+}
+
+@theme {
+    --color-primary: #c06b3d;
+    --color-primary-hover: #a4572f;
+    --color-secondary: #0f766e;
+    --color-dark-bg: #08131a;
+    --color-dark-card: #102130;
+    --color-accent: #d9b46b;
+}
+
+@layer utilities {
+    .glass-panel {
+        @apply bg-[#102130]/60 backdrop-blur-lg border border-[#d9b46b]/15 shadow-xl;
+    }
+
+    .btn-secondary {
+        @apply px-6 py-3 rounded-xl bg-[#102130]/70 hover:bg-[#153042]/80 text-white font-semibold backdrop-blur-sm border border-[#d9b46b]/20 transition-all duration-300;
+    }
+}
